@@ -3,6 +3,9 @@
 ## [Unreleased]
 ### Fixed
 - Fix new project button not working ([#89](https://github.com/rl-institut/offgridplanner-thailand/pull/89))
+- Fix renewable energy share calculation to exclude shortage ([#108](https://github.com/rl-institut/offgridplanner-thailand/pull/108))
+- Add decimal place to capacity results to avoid misleading zero capacities ([#108](https://github.com/rl-institut/offgridplanner-thailand/pull/108))
+- Fix units on min. and max. load for imported energy systems ([#108](https://github.com/rl-institut/offgridplanner-thailand/pull/108))
 
 ## [v1.5.1-thai.7.0] – 2026-09-17
 - Merge changes and bug fixes made in upstream repository ([#85](https://github.com/rl-institut/offgridplanner-thailand/pull/85))
