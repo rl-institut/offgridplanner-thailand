@@ -625,7 +625,10 @@ class SupplyProcessor(OptimizationDataHandler):
         )
         self.res = (
             100
-            * (self.total_demand - self.sequences["genset"].sum())
+            * (
+                self.total_demand
+                - (self.sequences["genset"].sum() + self.sequences["shortage"].sum())
+            )
             / self.total_demand
         )
         self.surplus_rate = (
