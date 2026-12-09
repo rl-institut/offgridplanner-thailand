@@ -75,7 +75,8 @@ class CustomDemand(models.Model):
         multiplier = 100 if as_percentage else 1
         decimal_places = 1 if as_percentage else 2
         shares_dict = {
-            field: round(getattr(self, field) * multiplier, decimal_places) for field in self.shares_tiers
+            field: round(getattr(self, field) * multiplier, decimal_places)
+            for field in self.shares_tiers
         }
 
         return shares_dict
