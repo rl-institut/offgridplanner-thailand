@@ -134,7 +134,7 @@ def from_nested_dict(model_cls, nested_data):
         # Reverse the efficiency scaling
         if any(
             percentage_param in db_column.split("__")[-1]
-            for percentage_param in ["soc", "efficiency", "max_shortage"]
+            for percentage_param in ["soc", "efficiency", "max_shortage", "load"]
         ):
             percentage_value = value * 100
             params[field_name] = percentage_value
