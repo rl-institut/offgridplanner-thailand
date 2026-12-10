@@ -18,7 +18,10 @@ def set_field_metadata(field, meta, currency):
     label = (
         _(field.label.title()) if meta.get("verbose") == "" else _(meta.get("verbose"))
     )  # Set verbose name
-    question_icon = f'<span class="icon icon-question" data-bs-toggle="tooltip" title="{_(meta.get("help_text"))}"></span>'
+    documentation_link = "https://thailand.offgridplanner.org/en/documentation/#sources"
+    click_text = ". Click the icon for more information about default parameters."
+    question_icon = f'<a href="{documentation_link}" target="_blank" rel="noreferrer"><span class="icon icon-question" data-bs-toggle="tooltip" title="{_(meta.get("help_text"))}{click_text}"></span></a>'
+
     field.label = label + question_icon if meta.get("help_text") != "" else label
     field.help_text = _(meta.get("help_text", ""))  # Set help text
     # TODO change hard coded unit to customizable in the future
