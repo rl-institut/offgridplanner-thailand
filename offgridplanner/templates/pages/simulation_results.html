@@ -644,6 +644,7 @@
 {% block end_body_scripts %}
 <script>
   const proj_id = '{{ proj_id }}';
+  const timestamps = {{ timestamps | safe }};
   const boundsDict = {{ bounds_dict | safe }};
   const csrfToken = '{{ csrf_token }}';
   const dbNodesToJsUrl = `{% url 'optimization:db_nodes_to_js' proj_id %}`;

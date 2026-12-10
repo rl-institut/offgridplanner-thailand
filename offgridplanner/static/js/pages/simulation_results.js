@@ -801,8 +801,6 @@ function plot_energy_flows(energy_flows, elementId, filterKeys = null) {
         surplus
     } = energy_flows;
 
-    const time = Array.from({ length: pv_production.length }, (_, i) => i);
-
     const energyFlows = document.getElementById(elementId);
 
     var tracesSpec = [
@@ -830,7 +828,7 @@ function plot_energy_flows(energy_flows, elementId, filterKeys = null) {
         });
     }
     const data = tracesSpec.map(spec => ({
-        x: time,
+        x: timestamps,
         y: spec.y,
         mode: 'lines',
         name: spec.name,
