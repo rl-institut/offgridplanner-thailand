@@ -185,7 +185,12 @@ class GridDesignForm(CustomModelForm):
 class EnergySystemDesignForm(CustomModelForm):
     class Meta:
         model = EnergySystemDesign
-        exclude = ["project"]
+        # NOTE: currently, for the optimization we assume constant efficiency and max_load=1, so having these parameters in the form is misleading
+        exclude = [
+            "project",
+            "diesel_genset_parameters_min_efficiency",
+            "diesel_genset_parameters_max_load",
+        ]
 
     def clean(self):
         cleaned_data = super().clean()
