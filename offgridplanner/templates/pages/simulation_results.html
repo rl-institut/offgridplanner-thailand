@@ -279,7 +279,7 @@
             {% endif %}
             <div class="row">
               <div class="col col-md-9">
-                <h2 class="title">{% translate 'Duration Curves for All Components' %}</h2>
+                  <h2 class="title">{{ results.duration_curves.verbose | safe }}</h2>
                 <div class="chart">
                   <div class="chart__plot">
                     <div id="durationCurves"></div>

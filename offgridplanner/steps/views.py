@@ -37,6 +37,7 @@ from offgridplanner.steps.decorators import user_owns_project
 from offgridplanner.steps.forms import CustomDemandForm
 from offgridplanner.steps.forms import EnergySystemDesignForm
 from offgridplanner.steps.forms import GridDesignForm
+from offgridplanner.steps.forms import build_help_text_icon
 from offgridplanner.steps.models import CustomDemand
 from offgridplanner.steps.models import EnergySystemDesign
 from offgridplanner.steps.models import GridDesign
@@ -383,9 +384,13 @@ def simulation_results(request, proj_id=None):
     results_df = results_df.astype(float)
     output_kpis = copy.deepcopy(OUTPUT_KPIS)
     for kpi in output_kpis:
-        value = results_df[kpi].round(1)
-
+        value = results_df[kpi].round(1) if kpi in results_df else None
         unit = output_kpis[kpi]["unit"]
+        help_text = output_kpis[kpi]["help_text"]
+        if help_text:
+            output_kpis[kpi]["verbose"] += build_help_text_icon(
+                help_text, add_documentation_link=False
+            )
 
         if any(cur in unit for cur in ["currency", "cent"]):
             value = int(round(value * exchange_rate))
