@@ -471,6 +471,15 @@ class SupplyProcessor(OptimizationDataHandler):
             "efficiency"
         ]
 
+        # At certain timesteps, the battery is simultaneously charged and discharged, causing the sankey diagram to appear like the battery is producing electricity
+        # We fix this by calculating the net battery flow and assigning the positive values to the charge and the negatives to the discharge
+        net_battery_flow = (
+            self.sequences["battery_charge"] - self.sequences["battery_discharge"]
+        )
+        net_h2_storage_flow = (
+            self.sequences["h2_storage_charge"] - self.sequences["h2_storage_discharge"]
+        )
+
         flow_df = pd.DataFrame(
             {
                 "fuel_to_diesel_genset": self.sequences["fuel_consumption_kwh"],
@@ -479,8 +488,10 @@ class SupplyProcessor(OptimizationDataHandler):
                 ),
                 "rectifier_to_dc_bus": self.sequences["rectifier"],
                 "pv_to_dc_bus": self.sequences["pv"],
-                "battery_to_dc_bus": self.sequences["battery_discharge"],
-                "dc_bus_to_battery": self.sequences["battery_charge"],
+                # battery charge
+                "dc_bus_to_battery": np.clip(net_battery_flow, a_min=0, a_max=None),
+                # battery discharge
+                "battery_to_dc_bus": np.clip(-net_battery_flow, a_min=0, a_max=None),
                 "dc_bus_to_inverter": (
                     self.sequences["inverter"] / inverter_efficiency
                 ),
@@ -489,8 +500,12 @@ class SupplyProcessor(OptimizationDataHandler):
                     self.sequences["electrolyzer"] / electrolyzer_efficiency
                 ),
                 "electrolyzer_to_hydrogen_bus": self.sequences["electrolyzer"],
-                "hydrogen_bus_to_h2_storage": self.sequences["h2_storage_charge"],
-                "h2_storage_to_hydrogen_bus": self.sequences["h2_storage_discharge"],
+                "hydrogen_bus_to_h2_storage": np.clip(
+                    net_h2_storage_flow, a_min=0, a_max=None
+                ),
+                "h2_storage_to_hydrogen_bus": np.clip(
+                    -net_h2_storage_flow, a_min=0, a_max=None
+                ),
                 "hydrogen_bus_to_fuel_cell": self.sequences["h2_storage_discharge"],
                 "fuel_cell_to_dc_bus": self.sequences["fuel_cell"],
                 "dc_bus_to_surplus": self.sequences["surplus"],
