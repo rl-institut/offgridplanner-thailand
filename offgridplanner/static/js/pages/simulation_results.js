@@ -880,7 +880,6 @@ function plot_storage_states(data, elementId) {
 function plot_demand_coverage(demand_coverage) {
 
     const { renewable, non_renewable, demand, surplus } = demand_coverage;
-    const time = Array.from({ length: renewable.length }, (_, i) => i);
 
     const demandCoverage = document.getElementById("demandCoverage");
 
@@ -892,7 +891,7 @@ function plot_demand_coverage(demand_coverage) {
     ];
 
     const data = tracesSpec.map(spec => ({
-        x: time,
+        x: timestamps,
         y: spec.y,
         name: spec.name,
         ...(spec.stackgroup ? { stackgroup: spec.stackgroup } : {}),
@@ -978,7 +977,7 @@ function plot_co2_emissions(co2_emissions) {
     const non_renewable = non_renewable_electricity_production;
     const hybrid = hybrid_electricity_production;
 
-    const xAxisTitle = time.length > 366 ? 'Time in hours' : 'Time in days';
+    const xAxisTitle = gettext('Time in days');
     const co2Emissions = document.getElementById("co2Emissions");
 
     const tracesSpec = [
