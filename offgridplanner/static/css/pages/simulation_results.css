@@ -22,8 +22,20 @@
     height: 32rem;
 }
 
+#dashboard .chart:has(.chart__plot) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
 #dashboard .chart .chart__header {
     padding-left: 0;
+    flex: 0 0 auto;
+}
+
+#dashboard .chart .chart__plot {
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 #dashboard .chart .chart__header h2 {
