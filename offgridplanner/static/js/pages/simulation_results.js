@@ -676,7 +676,9 @@ function plot_lcoe_pie(lcoe_breakdown) {
                 width: 1.5
             }
         },
-        textinfo: 'label+percent',
+        text: values.map((v) => `${v.toLocaleString(undefined, { maximumFractionDigits: 0 })} ${currency}`),
+        texttemplate: '%{label}<br>%{percent}',
+        hovertemplate: '%{label}<br>%{text}<extra></extra>',
         textposition: 'outside',
         automargin: true,
         opacity: 0.9,

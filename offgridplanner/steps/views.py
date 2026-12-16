@@ -511,6 +511,7 @@ def simulation_results(request, proj_id=None):
         "pages/simulation_results.html",
         context={
             "proj_id": proj_id,
+            "currency": currency,
             "step_id": step_id,
             "results": output_kpis,
             "h2_summary_capacity_fields": h2_summary_capacity_fields,
