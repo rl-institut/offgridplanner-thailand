@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [v1.5.3-thai.7.1] – 2026-12-16
 - Merge changes and bug fixes made in upstream repository ([#110](https://github.com/rl-institut/offgridplanner-thailand/pull/110))
 
 ## [v1.5.1-thai.7.1] – 2026-12-16
