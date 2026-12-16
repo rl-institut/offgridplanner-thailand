@@ -293,7 +293,7 @@
                   <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_battery.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_battery.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_battery.value|floatformat:"0g" }}</div>
                       <div class="item__unit">{{ results.operation_hours_battery.unit }}</div>
                     </div>
                   </div>
@@ -302,7 +302,7 @@
                     <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_fuel_cell.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_fuel_cell.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_fuel_cell.value|floatformat:"0g"}}</div>
                       <div class="item__unit">{{ results.operation_hours_fuel_cell.unit }}</div>
                     </div>
                   </div>
@@ -311,7 +311,7 @@
                     <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_electrolyzer.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_electrolyzer.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_electrolyzer.value|floatformat:"0g" }}</div>
                       <div class="item__unit">{{ results.operation_hours_electrolyzer.unit }}</div>
                     </div>
                   </div>
@@ -510,7 +510,7 @@
                   <div class="item item--main item--res" style="height: 100%; gap: 1rem; justify-content: flex-start;">
                     <div class="item__name">{{ results.res.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.res.value }}</div>
+                      <div class="item__value">{{ results.res.value|floatformat:"1g" }}</div>
                       <div class="item__unit">{{ results.res.unit }}</div>
                     </div>
                     <div class="item__illustration">
