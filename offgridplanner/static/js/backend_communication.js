@@ -53,29 +53,6 @@ async function update_sankey(ts=null) {
     }
 }
 
-function populate_sankey_hour_select() {
-    const hourSelect = document.getElementById('sankeyHourSelect');
-    for (let h = 0; h < 24; h++) {
-        const option = document.createElement('option');
-        option.value = h;
-        option.textContent = String(h).padStart(2, '0') + ':00';
-        if (hourSelect) hourSelect.appendChild(option);
-    }
-}
-populate_sankey_hour_select();
-
-function handle_sankey_selection_change() {
-    const daySelect = document.getElementById('sankeyDaySelect');
-    const hourSelect = document.getElementById('sankeyHourSelect');
-    if (daySelect.value === '') {
-        hourSelect.disabled = true;
-        update_sankey('');
-    } else {
-        hourSelect.disabled = false;
-        update_sankey(Number(daySelect.value) * 24 + Number(hourSelect.value));
-    }
-}
-
 
 async function plot_results() {
     // Initialize an array to hold fetch and plot promises
