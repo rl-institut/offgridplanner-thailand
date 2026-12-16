@@ -755,11 +755,11 @@ function plot_sankey(data) {
     var data = [{
         type: 'sankey',
         orientation: 'h',
+        valueformat: ".2f",
+        valuesuffix: "kWh",
         node: {
             pad: 10,
             thickness: 20,
-            valueformat: ".3f",
-            valuesuffix: "MWh",
             line: {
                 color: 'black',
                 width: 0.5
@@ -786,16 +786,6 @@ function plot_sankey(data) {
 }
 
 
-async function update_sankey(ts=null) {
-    const response = await fetch(loadPlotDataUrl + '/sankey?' + new URLSearchParams({ts: ts}).toString());
-    if (response.ok) {
-        data = await response.json();
-        plot_sankey(data.sankey_data);
-    } else {
-        throw new Error("Failed to update sankey");
-    }
-}
-
 function populate_sankey_hour_select() {
     const hourSelect = document.getElementById('sankeyHourSelect');
     for (let h = 0; h < 24; h++) {
@@ -805,6 +795,7 @@ function populate_sankey_hour_select() {
         hourSelect.appendChild(option);
     }
 }
+
 populate_sankey_hour_select();
 
 function handle_sankey_selection_change() {
