@@ -69,7 +69,10 @@
         <div class="col col-md-6" style="display: flex; justify-content: center;">
           <div class="chart" id="summaryResultsChart">
             <div class="chart__header">
-              <h2 class="title">{% translate 'Summary of Results' %}</h2>
+              <h2 class="title">
+                {% translate 'Summary of Results' %}
+                <button type="button" class="icon-info" id="pageInfoIcon" aria-label="{% translate 'View disclaimer' %}">i</button>
+              </h2>
             </div>
             <div class="chart__content">
               <div class="row">
