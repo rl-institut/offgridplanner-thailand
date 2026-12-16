@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% load i18n %}
+{% load static %}
 
 {% block navbar %}
   {% include "navbar.html" with user=user scenario_create=True documentation_url=documentation_url %}
@@ -31,15 +32,27 @@
       </div>
     </div>
   </section>
-  <div class="scenario-create__info-message">
-    {% block step_explanation %}
-      {% if page_information %}
-        <div>
-          <p>{{ page_information }}</p>
+  {% block step_explanation %}
+    {% if page_information %}
+      <div class="page-info-modal"
+           id="pageInfoModal"
+           data-storage-key="disclaimer-dismissed-{{ step_id }}">
+        <div class="page-info-modal__content">
+          <button type="button" class="page-info-modal__close" id="pageInfoCloseBtn" aria-label="Close">&times;</button>
+          <h2 class="page-info-modal__title">{% translate "Please note" %}</h2>
+          <p class="page-info-modal__text">{{ page_information }}</p>
+          <div class="page-info-modal__footer">
+            <div class="page-info-modal__check">
+              <input type="checkbox" id="pageInfoDontShowAgain" />
+              <label for="pageInfoDontShowAgain">{% translate "Don't show this again" %}</label>
+            </div>
+            <button type="button" class="btn btn--medium" id="pageInfoOkBtn">{% translate "OK" %}</button>
+          </div>
         </div>
-      {% endif %}
-    {% endblock step_explanation %}
-  </div>
+      </div>
+      <script src="{% static 'js/page_info_modal.js' %}"></script>
+    {% endif %}
+  {% endblock step_explanation %}
   {% block progression_content %}
   {% endblock progression_content %}
   {% block step_footer %}

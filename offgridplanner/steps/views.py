@@ -14,6 +14,7 @@ from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_http_methods
 
@@ -37,6 +38,7 @@ from offgridplanner.steps.decorators import user_owns_project
 from offgridplanner.steps.forms import CustomDemandForm
 from offgridplanner.steps.forms import EnergySystemDesignForm
 from offgridplanner.steps.forms import GridDesignForm
+from offgridplanner.steps.forms import build_help_text_icon
 from offgridplanner.steps.models import CustomDemand
 from offgridplanner.steps.models import EnergySystemDesign
 from offgridplanner.steps.models import GridDesign
@@ -363,6 +365,12 @@ def simulation_results(request, proj_id=None):
     opts = project.options
     res_qs = Results.objects.filter(simulation=project.simulation)
 
+    page_information = mark_safe(  # noqa: S308
+        "The results provided are intended as an initial assessment of the system and its costs. They are not a substitute for a professional technical design and cost estimate based on actual load data. "
+        "For further information on the applied methods please take a look at the "
+        "<a href=https://thailand.offgridplanner.org/en/documentation target='_blank'>documentation</a>."
+    )
+
     if res_qs.exists():
         res = res_qs.get()
     else:
@@ -383,9 +391,13 @@ def simulation_results(request, proj_id=None):
     results_df = results_df.astype(float)
     output_kpis = copy.deepcopy(OUTPUT_KPIS)
     for kpi in output_kpis:
-        value = results_df[kpi].round(1)
-
+        value = results_df[kpi].round(1) if kpi in results_df else None
         unit = output_kpis[kpi]["unit"]
+        help_text = output_kpis[kpi]["help_text"]
+        if help_text:
+            output_kpis[kpi]["verbose"] += build_help_text_icon(
+                help_text, add_documentation_link=False
+            )
 
         if any(cur in unit for cur in ["currency", "cent"]):
             value = int(round(value * exchange_rate))
@@ -506,7 +518,9 @@ def simulation_results(request, proj_id=None):
         "pages/simulation_results.html",
         context={
             "proj_id": proj_id,
+            "currency": currency,
             "step_id": step_id,
+            "page_information": page_information,
             "results": output_kpis,
             "h2_summary_capacity_fields": h2_summary_capacity_fields,
             "elec_summary_capacity_fields": elec_summary_capacity_fields,

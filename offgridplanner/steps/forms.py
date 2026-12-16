@@ -14,14 +14,25 @@ from offgridplanner.steps.models import GridDesign
 logger = logging.getLogger(__name__)
 
 
+def build_help_text_icon(help_text, *, add_documentation_link=True):
+    documentation_link = "https://thailand.offgridplanner.org/en/documentation/#sources"
+    click_text = ". Click the icon for more information about default parameters."
+    if add_documentation_link:
+        question_icon = f'<a href="{documentation_link}" target="_blank" rel="noreferrer"><span class="icon icon-question" data-bs-toggle="tooltip" title="{help_text}{click_text}"></span></a>'
+    else:
+        question_icon = f'<span class="icon icon-question" data-bs-toggle="tooltip" title="{help_text}"></span>'
+    return question_icon
+
+
 def set_field_metadata(field, meta, currency):
     label = (
         _(field.label.title()) if meta.get("verbose") == "" else _(meta.get("verbose"))
     )  # Set verbose name
-    question_icon = f'<span class="icon icon-question" data-bs-toggle="tooltip" title="{_(meta.get("help_text"))}"></span>'
+
+    question_icon = build_help_text_icon(_(meta.get("help_text")))
+
     field.label = label + question_icon if meta.get("help_text") != "" else label
     field.help_text = _(meta.get("help_text", ""))  # Set help text
-    # TODO change hard coded unit to customizable in the future
     unit_template = _(meta.get("unit", ""))
     if "currency" in unit_template:
         field.is_currency = True
@@ -185,7 +196,12 @@ class GridDesignForm(CustomModelForm):
 class EnergySystemDesignForm(CustomModelForm):
     class Meta:
         model = EnergySystemDesign
-        exclude = ["project"]
+        # NOTE: currently, for the optimization we assume constant efficiency and max_load=1, so having these parameters in the form is misleading
+        exclude = [
+            "project",
+            "diesel_genset_parameters_min_efficiency",
+            "diesel_genset_parameters_max_load",
+        ]
 
     def clean(self):
         cleaned_data = super().clean()

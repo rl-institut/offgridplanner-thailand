@@ -69,7 +69,10 @@
         <div class="col col-md-6" style="display: flex; justify-content: center;">
           <div class="chart" id="summaryResultsChart">
             <div class="chart__header">
-              <h2 class="title">{% translate 'Summary of Results' %}</h2>
+              <h2 class="title">
+                {% translate 'Summary of Results' %}
+                <button type="button" class="icon-info" id="pageInfoIcon" aria-label="{% translate 'View disclaimer' %}">i</button>
+              </h2>
             </div>
             <div class="chart__content">
               <div class="row">
@@ -279,7 +282,7 @@
             {% endif %}
             <div class="row">
               <div class="col col-md-9">
-                <h2 class="title">{% translate 'Duration Curves for All Components' %}</h2>
+                  <h2 class="title">{{ results.duration_curves.verbose | safe }}</h2>
                 <div class="chart">
                   <div class="chart__plot">
                     <div id="durationCurves"></div>
@@ -293,7 +296,7 @@
                   <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_battery.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_battery.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_battery.value|floatformat:"0g" }}</div>
                       <div class="item__unit">{{ results.operation_hours_battery.unit }}</div>
                     </div>
                   </div>
@@ -302,7 +305,7 @@
                     <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_fuel_cell.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_fuel_cell.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_fuel_cell.value|floatformat:"0g"}}</div>
                       <div class="item__unit">{{ results.operation_hours_fuel_cell.unit }}</div>
                     </div>
                   </div>
@@ -311,7 +314,7 @@
                     <div class="item item--main" >
                     <div class="item__name">{{ results.operation_hours_electrolyzer.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.operation_hours_electrolyzer.value }}</div>
+                      <div class="item__value">{{ results.operation_hours_electrolyzer.value|floatformat:"0g" }}</div>
                       <div class="item__unit">{{ results.operation_hours_electrolyzer.unit }}</div>
                     </div>
                   </div>
@@ -510,7 +513,7 @@
                   <div class="item item--main item--res" style="height: 100%; gap: 1rem; justify-content: flex-start;">
                     <div class="item__name">{{ results.res.verbose }}</div>
                     <div class="item__result">
-                      <div class="item__value">{{ results.res.value }}</div>
+                      <div class="item__value">{{ results.res.value|floatformat:"1g" }}</div>
                       <div class="item__unit">{{ results.res.unit }}</div>
                     </div>
                     <div class="item__illustration">
@@ -527,7 +530,7 @@
             </div>
             <div class="row">
               <div class="col col-md-9">
-                <h2 class="title">{% translate 'Cumulative CO2 Emissions' %}</h2>
+                <h2 class="title">{% translate 'Cumulative CO2 Emissions Relative to Diesel-Only System' %}</h2>
                 <div class="chart">
                   <div class="chart__plot">
                     <div id="co2Emissions"></div>
@@ -643,6 +646,7 @@
 {% block end_body_scripts %}
 <script>
   const proj_id = '{{ proj_id }}';
+  const currency = '{{ currency }}';
   const timestamps = {{ timestamps | safe }};
   const boundsDict = {{ bounds_dict | safe }};
   const csrfToken = '{{ csrf_token }}';
