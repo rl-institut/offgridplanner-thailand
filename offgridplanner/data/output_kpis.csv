@@ -57,4 +57,4 @@ h2_production_kg,Total hydrogen produced,kg
 operation_hours_battery,Battery operation hours,h
 operation_hours_electrolyzer,Electrolyzer operation hours,h
 operation_hours_fuel_cell,Fuel cell operation hours,h
-duration_curves,Duration Curves for all Components,,This is some help text about the duration curves
+duration_curves,Duration Curves for all Components,
