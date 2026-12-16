@@ -707,7 +707,7 @@ function plot_sankey(data) {
         battery_to_dc_bus: Number(sankey_data['battery_to_dc_bus']),
         dc_bus_to_battery: Number(sankey_data['dc_bus_to_battery']),
         dc_bus_to_inverter: Number(sankey_data['dc_bus_to_inverter']),
-        pv_to_surplus: 0,
+        dc_bus_to_surplus: Number(sankey_data['dc_bus_to_surplus']),
         inverter_to_demand: Number(sankey_data['inverter_to_demand']),
         hydrogen_bus_to_h2_storage: Number(sankey_data['hydrogen_bus_to_h2_storage']),
         h2_storage_to_hydrogen_bus: Number(sankey_data['h2_storage_to_hydrogen_bus']),
@@ -742,7 +742,7 @@ function plot_sankey(data) {
         { source: 5, target: 4, key: 'battery_to_dc_bus', label: gettext('Battery discharge') },
         { source: 4, target: 5, key: 'dc_bus_to_battery', label: gettext('Battery charge') },
         { source: 4, target: 6, key: 'dc_bus_to_inverter', label: gettext('DC electricity sent to the inverter') },
-        { source: 3, target: 8, key: 'pv_to_surplus', label: gettext('Surplus PV electricity') },
+        { source: 6, target: 8, key: 'dc_bus_to_surplus', label: gettext('Surplus PV electricity') },
         { source: 6, target: 7, key: 'inverter_to_demand', label: gettext('AC demand covered by the PV system') },
         { source: 9, target: 10, key: 'hydrogen_bus_to_h2_storage', label: gettext('H2 storage charge') },
         { source: 10, target: 9, key: 'h2_storage_to_hydrogen_bus', label: gettext('H2 storage discharge') },
@@ -755,7 +755,7 @@ function plot_sankey(data) {
     var data = [{
         type: 'sankey',
         orientation: 'h',
-        valueformat: ".2f",
+        valueformat: ",.2f",
         valuesuffix: "kWh",
         node: {
             pad: 10,

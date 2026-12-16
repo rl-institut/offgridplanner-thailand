@@ -495,7 +495,8 @@ class SupplyProcessor(OptimizationDataHandler):
                 "dc_bus_to_inverter": (
                     self.sequences["inverter"] / inverter_efficiency
                 ),
-                "inverter_to_demand": self.sequences["inverter"],
+                "inverter_to_demand": self.sequences["inverter"]
+                - self.sequences["surplus"],
                 "dc_bus_to_electrolyzer": (
                     self.sequences["electrolyzer"] / electrolyzer_efficiency
                 ),
