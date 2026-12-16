@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [v1.5.1-thai.7.1] – 2026-12-16
 ### Changed
 - Add disclaimer to results page ([#109](https://github.com/rl-institut/offgridplanner-thailand/pull/108))
 
