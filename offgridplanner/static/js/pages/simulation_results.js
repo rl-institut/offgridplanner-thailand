@@ -707,7 +707,7 @@ function plot_sankey(data) {
         battery_to_dc_bus: Number(sankey_data['battery_to_dc_bus']),
         dc_bus_to_battery: Number(sankey_data['dc_bus_to_battery']),
         dc_bus_to_inverter: Number(sankey_data['dc_bus_to_inverter']),
-        pv_to_surplus: 0,
+        dc_bus_to_surplus: Number(sankey_data['dc_bus_to_surplus']),
         inverter_to_demand: Number(sankey_data['inverter_to_demand']),
         hydrogen_bus_to_h2_storage: Number(sankey_data['hydrogen_bus_to_h2_storage']),
         h2_storage_to_hydrogen_bus: Number(sankey_data['h2_storage_to_hydrogen_bus']),
@@ -742,7 +742,7 @@ function plot_sankey(data) {
         { source: 5, target: 4, key: 'battery_to_dc_bus', label: gettext('Battery discharge') },
         { source: 4, target: 5, key: 'dc_bus_to_battery', label: gettext('Battery charge') },
         { source: 4, target: 6, key: 'dc_bus_to_inverter', label: gettext('DC electricity sent to the inverter') },
-        { source: 3, target: 8, key: 'pv_to_surplus', label: gettext('Surplus PV electricity') },
+        { source: 6, target: 8, key: 'dc_bus_to_surplus', label: gettext('Surplus PV electricity') },
         { source: 6, target: 7, key: 'inverter_to_demand', label: gettext('AC demand covered by the PV system') },
         { source: 9, target: 10, key: 'hydrogen_bus_to_h2_storage', label: gettext('H2 storage charge') },
         { source: 10, target: 9, key: 'h2_storage_to_hydrogen_bus', label: gettext('H2 storage discharge') },
@@ -755,11 +755,11 @@ function plot_sankey(data) {
     var data = [{
         type: 'sankey',
         orientation: 'h',
+        valueformat: ",.2f",
+        valuesuffix: "kWh",
         node: {
             pad: 10,
             thickness: 20,
-            valueformat: ".3f",
-            valuesuffix: "MWh",
             line: {
                 color: 'black',
                 width: 0.5
@@ -786,6 +786,30 @@ function plot_sankey(data) {
 }
 
 
+function populate_sankey_hour_select() {
+    const hourSelect = document.getElementById('sankeyHourSelect');
+    for (let h = 0; h < 24; h++) {
+        const option = document.createElement('option');
+        option.value = h;
+        option.textContent = String(h).padStart(2, '0') + ':00';
+        hourSelect.appendChild(option);
+    }
+}
+
+populate_sankey_hour_select();
+
+function handle_sankey_selection_change() {
+    const daySelect = document.getElementById('sankeyDaySelect');
+    const hourSelect = document.getElementById('sankeyHourSelect');
+    if (daySelect.value === '') {
+        hourSelect.disabled = true;
+        update_sankey('');
+    } else {
+        hourSelect.disabled = false;
+        update_sankey(Number(daySelect.value) * 24 + Number(hourSelect.value));
+    }
+}
+
 // ENERGY FLOWS PLOT
 function plot_energy_flows(energy_flows, elementId, filterKeys = null) {
     const {
@@ -800,8 +824,6 @@ function plot_energy_flows(energy_flows, elementId, filterKeys = null) {
         demand,
         surplus
     } = energy_flows;
-
-    const time = Array.from({ length: pv_production.length }, (_, i) => i);
 
     const energyFlows = document.getElementById(elementId);
 
@@ -830,7 +852,7 @@ function plot_energy_flows(energy_flows, elementId, filterKeys = null) {
         });
     }
     const data = tracesSpec.map(spec => ({
-        x: time,
+        x: timestamps,
         y: spec.y,
         mode: 'lines',
         name: spec.name,
@@ -882,7 +904,6 @@ function plot_storage_states(data, elementId) {
 function plot_demand_coverage(demand_coverage) {
 
     const { renewable, non_renewable, demand, surplus } = demand_coverage;
-    const time = Array.from({ length: renewable.length }, (_, i) => i);
 
     const demandCoverage = document.getElementById("demandCoverage");
 
@@ -894,7 +915,7 @@ function plot_demand_coverage(demand_coverage) {
     ];
 
     const data = tracesSpec.map(spec => ({
-        x: time,
+        x: timestamps,
         y: spec.y,
         name: spec.name,
         ...(spec.stackgroup ? { stackgroup: spec.stackgroup } : {}),
@@ -980,7 +1001,7 @@ function plot_co2_emissions(co2_emissions) {
     const non_renewable = non_renewable_electricity_production;
     const hybrid = hybrid_electricity_production;
 
-    const xAxisTitle = time.length > 366 ? 'Time in hours' : 'Time in days';
+    const xAxisTitle = gettext('Time in days');
     const co2Emissions = document.getElementById("co2Emissions");
 
     const tracesSpec = [

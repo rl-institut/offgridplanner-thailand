@@ -492,6 +492,15 @@ def simulation_results(request, proj_id=None):
         "shortage_total",
     ]
 
+    timestamps = pd.Series(
+        pd.date_range(
+            pd.to_datetime("2026").to_pydatetime(),
+            pd.to_datetime("2026").to_pydatetime()
+            + pd.to_timedelta(project.n_days, unit="D"),
+            freq="h",
+            inclusive="left",
+        )
+    )
     return render(
         request,
         "pages/simulation_results.html",
@@ -514,15 +523,7 @@ def simulation_results(request, proj_id=None):
             "do_supply_optimization": opts.do_es_design_optimization,
             "bounds_dict": country_bounds,
             "step_list": STEP_LIST_RIBBON,
-            "timestamps": pd.Series(
-                pd.date_range(
-                    pd.to_datetime("2026").to_pydatetime(),
-                    pd.to_datetime("2026").to_pydatetime()
-                    + pd.to_timedelta(365, unit="D"),
-                    freq="h",
-                    inclusive="left",
-                )
-            ),
+            "timestamps": [t.isoformat() for t in timestamps],
         },
     )
 

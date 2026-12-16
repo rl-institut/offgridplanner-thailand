@@ -332,17 +332,20 @@
             <div class="row">
               <div class="col">
                 <h2 class="title">{% translate 'Sankey Diagram Representing the Energy Flow in the System' %}</h2>
+                    <div class="input-item" style="display: flex; gap: 0.5rem;">
+                      <select class="form-select" id="sankeyDaySelect" style="max-width: 160px" onchange="handle_sankey_selection_change()">
+                        <option selected value="">Aggregated</option>
+                        {% for ts in timestamps|slice:"::24" %}
+                        <option value="{{ forloop.counter0 }}">{{ ts|slice:":10" }}</option>
+                        {% endfor %}
+                      </select>
+                      <select class="form-select" id="sankeyHourSelect" style="max-width: 100px" disabled onchange="handle_sankey_selection_change()">
+                      </select>
+                    </div>
                 <div class="chart">
                   <div class="chart__plot">
-                    <select onchange="javascript:update_sankey(ts=this.value)">
-                      <option selected value="">Aggregated</option>
-                      {% for ts in timestamps %}
-                      <option value="{{ forloop.counter0 }}">{{ ts }}</option>
-                      {% endfor %}
-                    </select>
                     <div id="sankeyDiagram"></div>
                   </div>
-                  <p style="font-size: 12px">{% translate '*electricity surplus is not shown' %}</p>
                 </div>
               </div>
             </div>
@@ -640,6 +643,7 @@
 {% block end_body_scripts %}
 <script>
   const proj_id = '{{ proj_id }}';
+  const timestamps = {{ timestamps | safe }};
   const boundsDict = {{ bounds_dict | safe }};
   const csrfToken = '{{ csrf_token }}';
   const dbNodesToJsUrl = `{% url 'optimization:db_nodes_to_js' proj_id %}`;
