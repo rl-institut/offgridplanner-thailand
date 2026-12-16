@@ -495,7 +495,8 @@ def simulation_results(request, proj_id=None):
     timestamps = pd.Series(
         pd.date_range(
             pd.to_datetime("2026").to_pydatetime(),
-            pd.to_datetime("2026").to_pydatetime() + pd.to_timedelta(365, unit="D"),
+            pd.to_datetime("2026").to_pydatetime()
+            + pd.to_timedelta(project.n_days, unit="D"),
             freq="h",
             inclusive="left",
         )
