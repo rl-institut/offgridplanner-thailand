@@ -1006,9 +1006,11 @@ function plot_co2_emissions(co2_emissions) {
     const xAxisTitle = gettext('Time in days');
     const co2Emissions = document.getElementById("co2Emissions");
 
+    const savings = hybrid.map((h, i) => non_renewable[i] - h);
+
     const tracesSpec = [
-        { y: non_renewable, mode: 'lines', name: gettext('Non-Renewable') },
-        { y: hybrid, mode: 'none', fill: 'tonexty', name: gettext('Savings') },
+        { y: non_renewable, mode: 'lines', name: gettext('Diesel-Only System') },
+        { y: hybrid, mode: 'none', fill: 'tonexty', name: gettext('Savings'), customdata: savings },
         { y: hybrid, mode: 'lines', name: gettext('Hybrid') },
     ];
 
@@ -1017,6 +1019,8 @@ function plot_co2_emissions(co2_emissions) {
         y: spec.y,
         mode: spec.mode,
         name: spec.name,
+        customdata: spec.customdata ?? spec.y,
+        hovertemplate: `${spec.name}: %{customdata:.2f} tons<extra></extra>`,
         ...(spec.fill ? { fill: spec.fill } : {}),
     }));
 
