@@ -348,11 +348,29 @@ function addDrawingToolsToConsumerMap() {
                     }
                 }            },
             { type: 'separator' },
+            { type: 'header', text: 'Selection' },
+            {
+                type: 'button',
+                key: 'selectAll',
+                label: 'Select all',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7,12 10,15 17,9"/></svg>`,
+                // TODO: write the selectAllConsumers function
+                onClick: () => selectAllConsumers()
+            },
+            {
+                type: 'button',
+                key: 'deselectAll',
+                label: 'Deselect all',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>`,
+                // TODO: write the deselectAllConsumers function
+                onClick: () => deselectAllConsumers()
+            },
             {
                 type: 'button',
                 key: 'trash',
                 label: 'Clear all',
                 icon: `<svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="m21.12 5.09a3 3 0 0 0 -4.24 0l-8.59 8.58-4.58 4.59a3 3 0 0 0 0 4.24l2.88 2.88h-3.59a1 1 0 0 0 0 2h21a1 1 0 0 0 0-2h-2.59l7.88-7.88a3 3 0 0 0 0-4.24zm-16 16a1 1 0 0 1 0-1.42l3.88-3.88 9.59 9.59h-9.18zm22.76-5-7.88 7.91-9.59-9.59 7.88-7.91a1 1 0 0 1 1.42 0l8.17 8.17a1 1 0 0 1 0 1.42z"/></svg>`,
+                // TODO: change this to only delete selected
                 onClick: () => {
                     const modal = document.getElementById('msgBox');
                     const message = document.getElementById('responseMsg');
