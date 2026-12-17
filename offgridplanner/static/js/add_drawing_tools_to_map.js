@@ -294,6 +294,9 @@ function addDrawingToolsToConsumerMap() {
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
                 onClick: () => {
                     if (!drawControl._toolbars.draw._modes.marker.handler._enabled) {
+                        // make sure to disable powerhouse button if still enabled
+                        powerHouseDrawer.disable();
+                        isPowerHouseMarker = false;
                         drawControl._toolbars.draw._modes.marker.handler.enable()
                     } else {
                         drawControl._toolbars.draw._modes.marker.handler.disable()
@@ -307,6 +310,8 @@ function addDrawingToolsToConsumerMap() {
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="20" height="20"><path d="M6,64H58a2,2,0,0,0,2-2V24a2,2,0,0,0-.71-1.53l-26-22a2,2,0,0,0-2.58,0l-26,22A2,2,0,0,0,4,24V62A2,2,0,0,0,6,64ZM8,24.93,32,4.62,56,24.93V60H8Z"/><path d="M44,33H35.33L37,22.3a2,2,0,0,0-1.08-2.08,2,2,0,0,0-2.31.37l-18,18a2,2,0,0,0-.44,2.18A2,2,0,0,0,17,42h7.69L23,53.72A2,2,0,0,0,25,56a2,2,0,0,0,1.41-.59l19-19a2,2,0,0,0,.44-2.18A2,2,0,0,0,44,33ZM27.83,48.34,29,40.28A2,2,0,0,0,27,38H21.83L32.09,27.73,31,34.7A2,2,0,0,0,33,37h6.17Z"/></svg>`,
                 onClick: () => {
                         if (!powerHouseDrawer.enabled()) {
+                        // make sure to disable consumer marker if still enabled
+                        drawControl._toolbars.draw._modes.marker.handler.disable()
                         isPowerHouseMarker = true;
                         powerHouseDrawer.enable();
                     } else {
