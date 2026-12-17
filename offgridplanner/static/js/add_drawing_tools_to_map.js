@@ -83,6 +83,9 @@ L.NewMarker = L.Draw.Marker.extend({
     }
 });
 
+var powerHouseDrawer = new L.Draw.Marker(map, {
+    icon: iconB
+});
 
 const roadDrawControls = {
     polyline: {
@@ -289,7 +292,16 @@ function addDrawingToolsToConsumerMap() {
                 key: 'consumer',
                 label: 'Consumer',
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-                onClick: () => drawControl._toolbars.draw._modes.marker.handler.enable()
+                onClick: () => {
+                    if (!drawControl._toolbars.draw._modes.marker.handler._enabled) {
+                        // make sure to disable powerhouse button if still enabled
+                        powerHouseDrawer.disable();
+                        isPowerHouseMarker = false;
+                        drawControl._toolbars.draw._modes.marker.handler.enable()
+                    } else {
+                        drawControl._toolbars.draw._modes.marker.handler.disable()
+                    }
+                }
             },
             {
                 type: 'button',
@@ -297,8 +309,15 @@ function addDrawingToolsToConsumerMap() {
                 label: 'Power<br>house',
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="20" height="20"><path d="M6,64H58a2,2,0,0,0,2-2V24a2,2,0,0,0-.71-1.53l-26-22a2,2,0,0,0-2.58,0l-26,22A2,2,0,0,0,4,24V62A2,2,0,0,0,6,64ZM8,24.93,32,4.62,56,24.93V60H8Z"/><path d="M44,33H35.33L37,22.3a2,2,0,0,0-1.08-2.08,2,2,0,0,0-2.31.37l-18,18a2,2,0,0,0-.44,2.18A2,2,0,0,0,17,42h7.69L23,53.72A2,2,0,0,0,25,56a2,2,0,0,0,1.41-.59l19-19a2,2,0,0,0,.44-2.18A2,2,0,0,0,44,33ZM27.83,48.34,29,40.28A2,2,0,0,0,27,38H21.83L32.09,27.73,31,34.7A2,2,0,0,0,33,37h6.17Z"/></svg>`,
                 onClick: () => {
-                    isPowerHouseMarker = true;
-                    new L.Draw.Marker(map, { icon: iconB }).enable();
+                        if (!powerHouseDrawer.enabled()) {
+                        // make sure to disable consumer marker if still enabled
+                        drawControl._toolbars.draw._modes.marker.handler.disable()
+                        isPowerHouseMarker = true;
+                        powerHouseDrawer.enable();
+                    } else {
+                        isPowerHouseMarker = false;
+                        powerHouseDrawer.disable();
+                    }
                 }
             },
             { type: 'separator' },
@@ -308,21 +327,50 @@ function addDrawingToolsToConsumerMap() {
                 key: 'square',
                 label: 'Square',
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>`,
-                onClick: () => rectangleDrawer.enable()
+                onClick: () => {
+                        if (!rectangleDrawer.enabled()) {
+                        rectangleDrawer.enable();
+                    } else {
+                        rectangleDrawer.disable();
+                    }
+                }
             },
             {
                 type: 'button',
                 key: 'polygon',
                 label: 'Polygon',
                 icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 22,9 18,20 6,20 2,9"/></svg>`,
-                onClick: () => polygonDrawer.enable()
-            },
+                onClick: () => {
+                        if (!polygonDrawer.enabled()) {
+                        polygonDrawer.enable();
+                    } else {
+                        polygonDrawer.disable();
+                    }
+                }            },
             { type: 'separator' },
+            { type: 'header', text: 'Selection' },
+            {
+                type: 'button',
+                key: 'selectAll',
+                label: 'Select all',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7,12 10,15 17,9"/></svg>`,
+                // TODO: write the selectAllConsumers function
+                onClick: () => selectAllConsumers()
+            },
+            {
+                type: 'button',
+                key: 'deselectAll',
+                label: 'Deselect all',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>`,
+                // TODO: write the deselectAllConsumers function
+                onClick: () => deselectAllConsumers()
+            },
             {
                 type: 'button',
                 key: 'trash',
                 label: 'Clear all',
                 icon: `<svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="m21.12 5.09a3 3 0 0 0 -4.24 0l-8.59 8.58-4.58 4.59a3 3 0 0 0 0 4.24l2.88 2.88h-3.59a1 1 0 0 0 0 2h21a1 1 0 0 0 0-2h-2.59l7.88-7.88a3 3 0 0 0 0-4.24zm-16 16a1 1 0 0 1 0-1.42l3.88-3.88 9.59 9.59h-9.18zm22.76-5-7.88 7.91-9.59-9.59 7.88-7.91a1 1 0 0 1 1.42 0l8.17 8.17a1 1 0 0 1 0 1.42z"/></svg>`,
+                // TODO: change this to only delete selected
                 onClick: () => {
                     const modal = document.getElementById('msgBox');
                     const message = document.getElementById('responseMsg');
