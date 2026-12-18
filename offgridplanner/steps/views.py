@@ -189,7 +189,11 @@ def demand_estimation(request, proj_id):
         opts = OptionForm(request.POST, instance=options)
         display_error = None
         if form.is_valid() and opts.is_valid():
-            form.save()
+            custom_demand = form.save(commit=False)
+            if not request.POST.get("calibration_active"):
+                custom_demand.annual_total_consumption = None
+                custom_demand.annual_peak_consumption = None
+            custom_demand.save()
             opts.save()
             if (
                 options.do_demand_estimation is False
