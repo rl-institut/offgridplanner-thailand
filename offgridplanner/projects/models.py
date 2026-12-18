@@ -66,6 +66,12 @@ class Project(models.Model):
 
     exchange_rate = models.FloatField()
 
+    co2_price = models.FloatField(
+        default=0.0,
+        blank=True,
+        validators=[MinValueValidator(0.0)],
+    )
+
     def __str__(self):
         return f"Project {self.id}: {self.name}"
 
