@@ -2,6 +2,7 @@
 import json
 from io import StringIO
 
+import copy
 import numpy as np
 import pandas as pd
 import requests
@@ -22,6 +23,8 @@ from offgridplanner.optimization.supply.solar_potential import (
 )
 from offgridplanner.projects.models import Project
 
+# CO2 emissions of diesel combustion in tCO2eq per liter
+DIESEL_CO2_FACTOR = 0.0026
 
 class OptimizationDataHandler:
     def __init__(self, proj_id):
@@ -35,6 +38,7 @@ class OptimizationDataHandler:
         self.grid_components = self.grid_design_dict.keys()
         self.tax = 0
         self.wacc = self.project.interest_rate / 100
+        self.co2_cost_per_liter = (self.project.co2_price or 0) * DIESEL_CO2_FACTOR
         self.project_lifetime = self.project.lifetime
         self.crf = (self.wacc * (1 + self.wacc) ** self.project_lifetime) / (
             (1 + self.wacc) ** self.project_lifetime - 1
@@ -261,7 +265,10 @@ class PreProcessor(OptimizationDataHandler):
             "demand": self.demand.to_numpy().tolist(),
             "solar_potential": solar_potential.to_numpy().tolist(),
         }
-        energy_system_design = self.energy_system_dict
+        energy_system_design = copy.deepcopy(self.energy_system_dict)
+        energy_system_design["diesel_genset"]["parameters"]["fuel_cost"] += (
+            self.co2_cost_per_liter
+        )
 
         # calculate periodical costs of components out of input capex, opex and lifetime
 
@@ -630,7 +637,12 @@ class SupplyProcessor(OptimizationDataHandler):
             self.energy_system_dict["diesel_genset"]["parameters"]["fuel_cost"]
             * self.sequences["fuel_consumption_l"].sum()
         )
-        self.total_revenue = self.total_component + self.total_fuel
+        self.total_co2_cost = self.annualize(
+            self.co2_cost_per_liter * self.sequences["fuel_consumption_l"].sum()
+        )
+        self.total_revenue = (
+            self.total_component + self.total_fuel + self.total_co2_cost
+        )
         self.total_demand = self.annualize(self.sequences["demand"].sum())
 
     def _calculate_kpis(self):
@@ -744,6 +756,7 @@ class SupplyProcessor(OptimizationDataHandler):
         results.cost_renewable_assets = self.total_renewable
         results.cost_non_renewable_assets = self.total_non_renewable
         results.cost_fuel = self.total_fuel
+        results.cost_co2 = self.total_co2_cost
         results.epc_total = self.total_revenue + (results.cost_grid or 0)
         results.lcoe = 100 * results.epc_total / self.total_demand
         results.lcoh = self.lcoh
