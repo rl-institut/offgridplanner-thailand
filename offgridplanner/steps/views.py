@@ -503,6 +503,8 @@ def simulation_results(request, proj_id=None):
         "surplus_rate",
         "shortage_total",
     ]
+    if res.cost_co2:
+        environmental_kpis_row_fields.append("cost_co2")
 
     timestamps = pd.Series(
         pd.date_range(

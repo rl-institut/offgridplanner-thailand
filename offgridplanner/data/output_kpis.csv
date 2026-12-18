@@ -43,6 +43,7 @@ fuel_consumption,Annual Fuel Consumption,liter/a
 peak_demand,Peak Demand,kW
 base_load,Base Load,kW
 max_shortage,Max. Shortage per Time Step,%
+cost_co2,Annual CO2 cost,currency/a
 cost_fuel,Annual fuel cost,currency/a
 epc_pv,PV annualized Cost,currency/a
 epc_diesel_genset,Diesel Generator annualized Cost,currency/a
