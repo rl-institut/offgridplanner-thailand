@@ -126,6 +126,7 @@ class Results(models.Model):
     cost_renewable_assets = models.FloatField(null=True, blank=True)
     cost_non_renewable_assets = models.FloatField(null=True, blank=True)
     cost_fuel = models.FloatField(null=True, blank=True)
+    cost_co2 = models.FloatField(default=0.0, null=True, blank=True)
     pv_capacity = models.FloatField(null=True, blank=True)
     battery_capacity = models.FloatField(null=True, blank=True)
     inverter_capacity = models.FloatField(null=True, blank=True)

@@ -637,7 +637,12 @@ class SupplyProcessor(OptimizationDataHandler):
             self.energy_system_dict["diesel_genset"]["parameters"]["fuel_cost"]
             * self.sequences["fuel_consumption_l"].sum()
         )
-        self.total_revenue = self.total_component + self.total_fuel
+        self.total_co2_cost = self.annualize(
+            self.co2_cost_per_liter * self.sequences["fuel_consumption_l"].sum()
+        )
+        self.total_revenue = (
+            self.total_component + self.total_fuel + self.total_co2_cost
+        )
         self.total_demand = self.annualize(self.sequences["demand"].sum())
 
     def _calculate_kpis(self):
@@ -751,6 +756,7 @@ class SupplyProcessor(OptimizationDataHandler):
         results.cost_renewable_assets = self.total_renewable
         results.cost_non_renewable_assets = self.total_non_renewable
         results.cost_fuel = self.total_fuel
+        results.cost_co2 = self.total_co2_cost
         results.epc_total = self.total_revenue + (results.cost_grid or 0)
         results.lcoe = 100 * results.epc_total / self.total_demand
         results.lcoh = self.lcoh
